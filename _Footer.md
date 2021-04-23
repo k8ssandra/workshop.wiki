@@ -1,0 +1,1 @@
+Got questions? Ask us using [discord chat](https://bit.ly/cassandra-workshop) or a [community forum](https://community.datastax.com)!
