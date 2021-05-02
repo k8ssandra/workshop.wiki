@@ -6,7 +6,7 @@ We definitely need docker. Please [install](https://docs.docker.com/get-docker/)
 
 ## Kind
 
-We need a kubernetes cluster. If you have one, you are good to go. If you don't have, please [install kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) so we can have a test environment for you to play with.
+We need a kubernetes cluster. If you have one, you are good to go. If you don't have, please [install kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) so we can have a test environment for you to play with. You can use another tool like `minikube` but the workshop setup is tested and supported for `kind` only.
 
 ## Kubectl
 
@@ -19,7 +19,7 @@ Helm is a "package manager" for kubernetes, used by many kubernetes-based system
 ## Clone the Workshop Repository
 
 ```
-git clone https://github.com/datastaxdevs/k8ssandra-workshop
+git clone https://github.com/k8ssandra/workshop k8ssandra-workshop
 ```
 
 ## Start Your Kind Cluster
@@ -31,4 +31,4 @@ kubectl cluster-info --context kind-kind
 
 ## Next Step
 
-Ready? Good job, let's move on! Proceed to the [Step I](https://github.com/datastaxdevs/k8ssandra-workshop/wiki/Setting-Up-Cassandra)
+Ready? Good job, let's move on! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-Cassandra)
