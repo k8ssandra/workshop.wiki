@@ -77,7 +77,7 @@ ec2-user@ip-172-31-5-5:
 </details>
 <br>
 
-**✅ Step 5: Install `traefik` with following configuration [traefik.yaml](https://github.com/datastaxdevs/k8ssandra-workshop/blob/main/traefik.yaml)**
+**✅ Step 5: Install `traefik` with following configuration [traefik.yaml](https://github.com/k8ssandra/workshop/blob/main/traefik.yaml)**
 
 ```bash
 helm install traefik traefik/traefik -f traefik.yaml
@@ -104,7 +104,7 @@ Check installation with `watch kubectl get pods`. When the pod is ready and runn
 
 **✅ Step 6: Use Helm to Install K8ssandra**
 
-Let's install our Cassandra by running a helm install of K8ssandra. We will install k8ssandra, using the [configuration file](https://github.com/datastaxdevs/k8ssandra-workshop/blob/main/k8ssandra.yaml). Notice there are three places <YOURADDRESS> to be adjusted with your environment. 
+Let's install our Cassandra by running a helm install of K8ssandra. We will install k8ssandra, using the [configuration file](https://github.com/k8ssandra/workshop/blob/main/k8ssandra.yaml). Notice there are three places <YOURADDRESS> to be adjusted with your environment. 
 
 **Edit the file accordingly!** (Replace `<YOURADDRESS>` with the URL you are using). After that, install k8ssandra:
 
@@ -126,7 +126,7 @@ REVISION: 1
 </details>
 <br>
 
-Verify everything is up running.  We need to wait till everything has running or completed status before moving on. It may need up to **3 minutes** 
+Verify everything is up running.  We need to wait till everything has `running` or `completed` status before moving on. It may need up to **3 minutes** 
 
 ```bash
 watch kubectl get pods
@@ -162,4 +162,4 @@ From this command, we will be able to see the pods as they come online.  Notice 
 
 ## Next Step
 
-Proceed to the [Step II](https://github.com/datastaxdevs/k8ssandra-workshop/wiki/Monitoring-Cassandra)
+Proceed to the [Step II](https://github.com/k8ssandra/workshop/wiki/Monitoring-Cassandra)
