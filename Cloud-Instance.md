@@ -4,7 +4,7 @@ In both cases, you will need a username and password:
 
 ```yaml
 Username: ec2-user
-password: datastax
+password: DISPATCHED IN EMAIL
 ```
 
 ## SSH Connection
@@ -25,4 +25,4 @@ To check if it's all set, execute the command `kubectl get nodes`. If you have a
 
 ## Next Step
 
-Ready? Good job, let's move on! Proceed to the [Step I](https://github.com/datastaxdevs/k8ssandra-workshop/wiki/Setting-Up-Cassandra)
+Ready? Good job, let's move on! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-Cassandra)
