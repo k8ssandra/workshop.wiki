@@ -1,1 +1,1 @@
-Got questions? Ask us using [discord chat](https://bit.ly/cassandra-workshop) or a [community forum](https://community.datastax.com)!
+Got questions? Ask us using [discord chat](https://discord.com/invite/y4s64xC9) or a [community forum](https://forum.k8ssandra.io/)!
