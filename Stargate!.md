@@ -81,4 +81,4 @@ The `page-size` parameter is included to get all the documents, rather than the 
 
 ## Next Step
 
-Proceed to the [Step VI](https://github.com/datastaxdevs/k8ssandra-workshop/wiki/Running-Repairs)
+Proceed to the [Step VI](https://github.com/k8ssandra/workshop/wiki/Running-Repairs)
