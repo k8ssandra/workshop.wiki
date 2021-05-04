@@ -1,3 +1,19 @@
+With K8ssandra, recovering from a failed node is very easy, because it takes care of the operations. As it fully automated, this exercise is going to be the shortest one, simple as 1, 2, 3:
+
+1. Get the list of the pods:
+
+`kubectl get pods`
+
+2. Terminate K8ssandra pod abruptly
+
+`kubectl delete pod k8ssandra-dc1-default-sts-0 --grace-period 5`
+
+3. Watch the k8ssandra taking care of the emergency: 
+
+`watch kubectl get pods`
+
+You will see how it schedules a new pod
+
 ## Next Step
 
 Proceed to the [Step IV](https://github.com/k8ssandra/workshop/wiki/Scaling-Up-and-Down)
