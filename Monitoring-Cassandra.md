@@ -9,7 +9,7 @@ To find the UI for Grafana and Prometheus use the links page in your instance an
 *For Grafana the credentials are:*
 ```yaml
 username: admin
-password: secret
+password: admin
 ```
 
 (Note: If you wanted to retrieve the values using `kubectl`, you could have used the commands below)
