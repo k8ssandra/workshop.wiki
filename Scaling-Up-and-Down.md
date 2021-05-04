@@ -59,4 +59,4 @@ helm get manifest k8ssandra | grep size -m 1
 
 ## Next Step
 
-Proceed to the [Step V](https://github.com/k8ssandra/workshop/wiki/Stargate!)
+Proceed to the [Step V](https://github.com/k8ssandra/workshop/wiki/Working-with-Data)
