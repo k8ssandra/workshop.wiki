@@ -24,4 +24,4 @@ Everywhere in this repo you see `<YOURADDRESS>` replace with the URL for the ins
 
 * Are you using your own instance? Check out the prerequisites and [install missing software](https://github.com/k8ssandra/workshop/wiki/Local-Setup) before we start!
 * Using the Cloud Node provided by DataStax? [Connect to the node](https://github.com/k8ssandra/workshop/wiki/Cloud-Instance) at first!
-* Done with configuration and ready to go? Let's start! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-Cassandra)
+* Done with configuration and ready to go? Let's start! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-K8ssandra)
