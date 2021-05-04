@@ -81,6 +81,98 @@ medusa:
 
 `helm upgrade k8ssandra k8ssandra/k8ssandra -f k8ssandra.yaml`
 
+## Create some data and back it up
+
+Extract the username and password to access Cassandra into variables:
+
+```
+username=$(kubectl get secret k8ssandra-superuser -o jsonpath="{.data.username}" | base64 --decode)
+password=$(kubectl get secret k8ssandra-superuser -o jsonpath="{.data.password}" | base64 --decode)
+```
+
+Connect through CQLSH on one of the nodes:
+
+`kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password`
+
+Copy/paste the following statements into the CQLSH prompt and press enter:
+
+```
+CREATE KEYSPACE medusa_test  WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
+USE medusa_test;
+CREATE TABLE users (email TEXT PRIMARY KEY, name TEXT, state TEXT);
+INSERT INTO users (email, name, state) VALUES ('alice@example.com', 'Alice Smith', 'TX');
+INSERT INTO users (email, name, state) VALUES ('bob@example.com', 'Bob Jones', 'VA');
+INSERT INTO users (email, name, state) VALUES ('carol@example.com', 'Carol Jackson', 'CA');
+INSERT INTO users (email, name, state) VALUES ('david@example.com', 'David Yang', 'NV');
+```
+
+Check that the rows were properly inserted:
+
+```
+SELECT * FROM medusa_test.users;
+ email             | name          | state
+-------------------+---------------+-------
+ alice@example.com |   Alice Smith |    TX
+   bob@example.com |     Bob Jones |    VA
+ david@example.com |    David Yang |    NV
+ carol@example.com | Carol Jackson |    CA
+(4 rows)
+```
+Now backup this data. To that end, use the following command:
+
+`helm install my-backup k8ssandra/backup --set name=backup1,cassandraDatacenter.name=dc1`
+
+Since the backup operation is asynchronous, you can monitor its completion by running the following command:
+
+`kubectl get cassandrabackup backup1 -n k8ssandra -o jsonpath={.status.finishTime}`
+
+As long as this doesn’t output a date and time, then the backup is still running. With the amount of data present and the fact that you’re using a locally accessible backend, this should complete quickly.
+
+## Deleting the data and restoring the backup
+
+TRUNCATE the table and verify it is empty:
+
+```
+$ kubectl exec -it k8ssandra-dc1-default-sts-0 -n k8ssandra -c cassandra -- cqlsh -u $username -p $password
+
+TRUNCATE medusa_test.users;
+SELECT * FROM medusa_test.users;
+ email | name | state
+-------+------+-------
+(0 rows)
+```
+
+Now restore the backup taken previously:
+
+`helm install restore-test k8ssandra/restore --set name=restore-backup1,backup.name=backup1,cassandraDatacenter.name=dc1`
+
+This operation will take a little longer as it requires to stop the StatefulSet pod and perform the restore as part of the init containers, before the Cassandra container can start. You can monitor progress using this command:
+
+`watch -d kubectl get cassandrarestore restore-backup1 -o jsonpath={.status} -n k8ssandra`
+
+The restore operation is fully completed once the finishTime value appears in the output:
+
+`{"finishTime":"2021-03-23T13:58:36Z","restoreKey":"83977399-44dd-4752-b4c4-407273f0339e","startTime":"2021-03-23T13:55:35Z"}`
+
+Check that you can read the data from the previously truncated table: 
+
+```
+kubectl exec -it k8ssandra-dc1-default-sts-0 -n k8ssandra -c cassandra -- cqlsh -u $username -p $password
+SELECT * FROM medusa_test.users
+```
+
+```
+ email             | name          | state
+-------------------+---------------+-------
+ alice@example.com |   Alice Smith |    TX
+   bob@example.com |     Bob Jones |    VA
+ david@example.com |    David Yang |    NV
+ carol@example.com | Carol Jackson |    CA
+(4 rows)
+```
+
+You’ve successfully restored your lost data in just a few commands!
+
 ## Next Step
 
 Proceed to the [Step VIII](https://github.com/k8ssandra/workshop/wiki/Running-Repairs)
