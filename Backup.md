@@ -8,6 +8,7 @@ Similar to K8ssandra, MinIO can be simply deployed through Helm.
 
 ```
 helm repo add minio https://helm.min.io/
+helm repo update
 ```
 
 The MinIO Helm charts allow you to do several things at once at install time:
