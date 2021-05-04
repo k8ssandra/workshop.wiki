@@ -25,4 +25,4 @@ To check if it's all set, execute the command `kubectl get nodes`. If you have a
 
 ## Next Step
 
-Ready? Good job, let's move on! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-Cassandra)
+Ready? Good job, let's move on! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-K8ssandra)
