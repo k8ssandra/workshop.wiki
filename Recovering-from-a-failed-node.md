@@ -4,7 +4,7 @@ With K8ssandra, recovering from a failed node is very easy, because it takes car
 
 `kubectl get pods`
 
-2. Terminate K8ssandra pod abruptly
+2. Terminate a Cassandra pod abruptly (for example, the one numbered `0` in the stateful set):
 
 `kubectl delete pod k8ssandra-dc1-default-sts-0 --grace-period 5`
 
