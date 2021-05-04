@@ -1,4 +1,4 @@
-## 6. Running Repairs
+## 8. Running Repairs
 
 Repairs are a critical anti-entropy operation in Cassandra. In the past, there have been many custom solutions to manage them outside of your main Cassandra Installation. In K8ssandra, there is a tool called [Reaper](http://cassandra-reaper.io/) (contributed by Spotify and developed by TLP) that eliminates the need for a custom solution. Just like K8ssandra makes Cassandra setup easy, Reaper makes configuration of repairs even easier.
 
