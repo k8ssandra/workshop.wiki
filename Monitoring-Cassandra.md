@@ -35,4 +35,4 @@ Cassandra Node Metrics
 
 ## Next Step
 
-Proceed to the [Step III](https://github.com/k8ssandra/workshop/wiki/Working-with-Data)
+Proceed to the [Step III](https://github.com/k8ssandra/workshop/wiki/Recovering-from-a-failed-node)
