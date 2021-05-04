@@ -63,7 +63,7 @@ Now apply the file: `kubectl apply -f medusa_secret.yaml`
 You should now see the medusa-bucket-key secret:
 
 ```
-$ kubectl get secrets -n k8ssandra
+$ kubectl get secrets
 
 NAME                  TYPE                                  DATA   AGE
 default-token-twk5w   kubernetes.io/service-account-token   3      4m49s
@@ -134,7 +134,7 @@ helm install my-backup k8ssandra/backup --set name=backup1,cassandraDatacenter.n
 Since the backup operation is asynchronous, you can monitor its completion by running the following command:
 
 ```
-kubectl get cassandrabackup backup1 -n k8ssandra -o jsonpath={.status.finishTime}
+kubectl get cassandrabackup backup1 -o jsonpath={.status.finishTime}
 ```
 
 As long as this doesn’t output a date and time, then the backup is still running. With the amount of data present and the fact that you’re using a locally accessible backend, this should complete quickly.
@@ -144,7 +144,7 @@ As long as this doesn’t output a date and time, then the backup is still runni
 TRUNCATE the table and verify it is empty:
 
 ```
-$ kubectl exec -it k8ssandra-dc1-default-sts-0 -n k8ssandra -c cassandra -- cqlsh -u $username -p $password
+$ kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password
 
 TRUNCATE medusa_test.users;
 SELECT * FROM medusa_test.users;
@@ -162,7 +162,7 @@ helm install restore-test k8ssandra/restore --set name=restore-backup1,backup.na
 This operation will take a little longer as it requires to stop the StatefulSet pod and perform the restore as part of the init containers, before the Cassandra container can start. You can monitor progress using this command:
 
 ```
-watch -d kubectl get cassandrarestore restore-backup1 -o jsonpath={.status} -n k8ssandra
+watch -d kubectl get cassandrarestore restore-backup1 -o jsonpath={.status} 
 ```
 
 The restore operation is fully completed once the finishTime value appears in the output:
@@ -174,7 +174,7 @@ The restore operation is fully completed once the finishTime value appears in th
 Check that you can read the data from the previously truncated table: 
 
 ```
-kubectl exec -it k8ssandra-dc1-default-sts-0 -n k8ssandra -c cassandra -- cqlsh -u $username -p $password
+kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password
 SELECT * FROM medusa_test.users
 ```
 
