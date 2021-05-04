@@ -1,4 +1,4 @@
-## 1. Setting Up Cassandra
+## 1. Setting Up K8ssandra
 
 First things first.  [Helm](https://helm.sh/docs/) is kind of like a high-powered package manager for Kubernetes. In order to use the packages for today's workshop, we will need to first add the correct repositories for helm to use.
 
