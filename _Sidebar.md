@@ -1,4 +1,4 @@
-1. [Setting Up Cassandra](https://github.com/k8ssandra/workshop/wiki/Setting-Up-Cassandra)
+1. [Setting Up Cassandra](https://github.com/k8ssandra/workshop/wiki/Setting-Up-K8ssandra)
 2. [Monitoring Cassandra](https://github.com/k8ssandra/workshop/wiki/Monitoring-Cassandra)
 3. [Working with Data](https://github.com/k8ssandra/workshop/wiki/Working-with-Data)
 4. [Scaling Up and Down](https://github.com/k8ssandra/workshop/wiki/Scaling-Up-and-Down)
