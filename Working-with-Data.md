@@ -1,4 +1,4 @@
-## 3. Working with Data
+## 5. Working with Data
 
 There are two main ways to communicate with Cassandra: API, and CQLSH. In this part, we will use both! Let's start with an application first:
 
@@ -92,4 +92,4 @@ select * from petclinic_pet_by_owner;
 
 ## Next Step
 
-Proceed to the [Step IV](https://github.com/k8ssandra/workshop/wiki/Scaling-Up-and-Down)
+Proceed to the [Step VI](https://github.com/k8ssandra/workshop/wiki/Stargate!)
