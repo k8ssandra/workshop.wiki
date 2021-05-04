@@ -8,11 +8,20 @@ With K8ssandra, recovering from a failed node is very easy, because it takes car
 
 `kubectl delete pod k8ssandra-dc1-default-sts-0 --grace-period 5`
 
+5 seconds is not enough for Cassandra to terminate gracefully so it will lead to an emergency stop.
+
 3. Watch the k8ssandra taking care of the emergency: 
 
 `watch kubectl get pods`
 
 You will see how it schedules a new pod
+
+*Hint* To see the whole process including termination, you can execute this process like this:
+
+```
+kubectl delete pod k8ssandra-dc1-default-sts-0 --grace-period 10 &
+watch kubectl get pods
+```
 
 ## Next Step
 
