@@ -80,7 +80,7 @@ ec2-user@ip-172-31-5-5:
 **✅ Step 5: Install `traefik` with following configuration [traefik.yaml](https://github.com/k8ssandra/workshop/blob/main/traefik.yaml)**
 
 ```bash
-helm install traefik traefik/traefik -f traefik.yaml
+helm install -f traefik.yaml traefik traefik/traefik --version v9.20.1
 ```
 
 <details> 
