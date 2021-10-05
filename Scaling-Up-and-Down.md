@@ -56,7 +56,7 @@ watch kubectl get pods
 
 Historically, one of the most difficult operations with Cassandra has been scaling down a cluster. With K8ssandra's dynamic elasticity, it is now just as easy as scaling up.  Let's try it!
 
-**Edit the file** `k8ssandra-civo-local.yaml` or `k8ssandra.yaml` and set the cluster size to `1`. Apply the changes.
+**Edit the file** `k8ssandra-local-civo.yaml` or `k8ssandra.yaml` and set the cluster size to `1`. Apply the changes.
 
 **✅ Step 3a: For Local/Civo Installs**
 
