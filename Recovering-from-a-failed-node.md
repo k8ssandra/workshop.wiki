@@ -1,4 +1,4 @@
-##3. Auto-Recovery from Failures
+#3. Auto-Recovery from Failures
 
 With K8ssandra, recovering from a failed node is very easy, because it takes care of the operations. As it fully automated, this exercise is going to be the shortest one, simple as 1, 2, 3:
 
@@ -37,4 +37,4 @@ watch kubectl get pods
 
 ## Next Step
 
-Proceed to the [Step IV](https://github.com/k8ssandra/workshop/wiki/Working-with-Data.md)
+Proceed to the [Step IV](https://github.com/k8ssandra/workshop/wiki/Working-with-Data)
