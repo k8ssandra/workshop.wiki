@@ -77,10 +77,18 @@ ec2-user@ip-172-31-5-5:
 </details>
 <br>
 
-**✅ Step 5: Install `traefik` with following configuration [traefik.yaml](https://github.com/k8ssandra/workshop/blob/main/traefik.yaml)**
+**✅ Step 5: Install `traefik` with following configuration**
+
+**✅ Step 5a: For Local/Civo installs:**
 
 ```bash
-helm install traefik traefik/traefik -f traefik.yaml
+helm install traefik traefik/traefik -f traefik-local-civo.yaml
+```
+
+For **local and Civo installs**, set up port forwarding as below.
+
+```
+kubectl port-forward $(kubectl get pods --selector "app.kubernetes.io/name=traefik" --output=name) 9000:9000 &
 ```
 
 <details> 
@@ -98,17 +106,43 @@ TEST SUITE: None
 </details>
 <br>
 
-Check installation with `watch kubectl get pods`. When the pod is ready and running, open the traefik dashboard using URL `http://<YOURADDRESS>:9000/dashboard/`.
+
+**✅ Step 5b: For Datastax provided VMs**:
+
+```bash
+helm install traefik traefik/traefik -f traefik.yaml
+```
+**✅ Step 6: Check Installation**
+
+Check installation with the following command.
+
+```
+watch kubectl get pods
+```
+
+To exit watch use Ctrl + C.
+
+When the pod is ready and running, open the traefik dashboard using [http://localhost:9000/dashboard/](http://localhost:9000/dashboard/) OR URL `http://<YOURADDRESS>:9000/dashboard/`.
 
 ![image](https://user-images.githubusercontent.com/1742301/109794961-b3a51f80-7c16-11eb-900f-52f99c7b0b77.png)
 
-**✅ Step 6: Use Helm to Install K8ssandra**
+**✅ Step 7: Use Helm to Install K8ssandra**
 
-Let's install our Cassandra by running a helm install of K8ssandra. We will install k8ssandra, using the [configuration file](https://github.com/k8ssandra/workshop/blob/main/k8ssandra.yaml). Notice there are three places <YOURADDRESS> to be adjusted with your environment. 
+Let's install k8ssandra by running a helm install of K8ssandra.
 
-**Edit the file accordingly!** (Replace `<YOURADDRESS>` with the URL you are using). After that, install k8ssandra:
+**✅ Step 7a: For Local/Civo installs**:
 
 ```bash
+# Use this for Local/Civo installs
+helm install -f k8ssandra-local-civo.yaml k8ssandra k8ssandra/k8ssandra
+```
+**✅ Step 7b: Datastax provided VMs**:
+
+**Edit the file accordingly!** (Replace `<YOURADDRESS>` with the URL you are using). Notice there are three places <YOURADDRESS> to be adjusted with your environment. After that, install k8ssandra:
+
+
+```bash
+# Use this for Datastax provided VM installs
 helm install -f k8ssandra.yaml k8ssandra k8ssandra/k8ssandra
 ```
 
@@ -125,6 +159,8 @@ REVISION: 1
 ```
 </details>
 <br>
+
+*✅ Step 8: Verify the pods are running**
 
 Verify everything is up running.  We need to wait till everything has `running` or `completed` status before moving on. It may need up to **3 minutes** 
 
@@ -156,9 +192,392 @@ From this command, we will be able to see the pods as they come online.  Notice 
 
 ## Verifying Installation
 
-`kubectl get cassandradatacenters`
+You can verify the installation with the following command
 
-`kubectl describe CassandraDataCenter dc1`
+```
+kubectl get cassandradatacenters
+```
+<details> 
+  <summary>Click to show output 📃</summary>
+
+```
+NAME   AGE
+dc1    5m41s  
+```
+</details>
+
+and get more details using the command below.
+
+```
+kubectl describe CassandraDataCenter dc1
+```
+<details> 
+  <summary>Click to show output 📃</summary>
+
+```
+Name:         dc1
+Namespace:    default
+Labels:       app.kubernetes.io/instance=k8ssandra
+              app.kubernetes.io/managed-by=Helm
+              app.kubernetes.io/name=k8ssandra
+              app.kubernetes.io/part-of=k8ssandra-k8ssandra-default
+              helm.sh/chart=k8ssandra-1.3.1
+Annotations:  meta.helm.sh/release-name: k8ssandra
+              meta.helm.sh/release-namespace: default
+              reaper.cassandra-reaper.io/instance: k8ssandra-reaper
+API Version:  cassandra.datastax.com/v1beta1
+Kind:         CassandraDatacenter
+Metadata:
+  Creation Timestamp:  2021-09-29T11:48:58Z
+  Finalizers:
+    finalizer.cassandra.datastax.com
+  Generation:  2
+  Managed Fields:
+    API Version:  cassandra.datastax.com/v1beta1
+    Fields Type:  FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .:
+          f:meta.helm.sh/release-name:
+          f:meta.helm.sh/release-namespace:
+          f:reaper.cassandra-reaper.io/instance:
+        f:labels:
+          .:
+          f:app.kubernetes.io/instance:
+          f:app.kubernetes.io/managed-by:
+          f:app.kubernetes.io/name:
+          f:app.kubernetes.io/part-of:
+          f:helm.sh/chart:
+      f:spec:
+        .:
+        f:allowMultipleNodesPerWorker:
+        f:clusterName:
+        f:config:
+          .:
+          f:cassandra-yaml:
+            .:
+            f:allocate_tokens_for_local_replication_factor:
+            f:authenticator:
+            f:authorizer:
+            f:credentials_update_interval_in_ms:
+            f:credentials_validity_in_ms:
+            f:num_tokens:
+            f:permissions_update_interval_in_ms:
+            f:permissions_validity_in_ms:
+            f:role_manager:
+            f:roles_update_interval_in_ms:
+            f:roles_validity_in_ms:
+          f:jvm-server-options:
+            .:
+            f:additional-jvm-opts:
+            f:heap_size_young_generation:
+            f:initial_heap_size:
+            f:max_heap_size:
+        f:configBuilderImage:
+        f:dockerImageRunsAsCassandra:
+        f:managementApiAuth:
+          .:
+          f:insecure:
+        f:podTemplateSpec:
+          .:
+          f:spec:
+            .:
+            f:volumes:
+        f:racks:
+        f:resources:
+          .:
+          f:limits:
+            .:
+            f:memory:
+          f:requests:
+            .:
+            f:memory:
+        f:serverImage:
+        f:serverType:
+        f:serverVersion:
+        f:size:
+        f:storageConfig:
+          .:
+          f:cassandraDataVolumeClaimSpec:
+            .:
+            f:accessModes:
+            f:resources:
+              .:
+              f:requests:
+                .:
+                f:storage:
+            f:storageClassName:
+        f:systemLoggerImage:
+        f:users:
+    Manager:      Go-http-client
+    Operation:    Update
+    Time:         2021-09-29T11:48:58Z
+    API Version:  cassandra.datastax.com/v1beta1
+    Fields Type:  FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+      f:spec:
+        f:additionalServiceConfig:
+          .:
+          f:additionalSeedService:
+          f:allpodsService:
+          f:dcService:
+          f:nodePortService:
+          f:seedService:
+        f:configBuilderResources:
+        f:podTemplateSpec:
+          f:metadata:
+            .:
+            f:creationTimestamp:
+          f:spec:
+            f:containers:
+            f:initContainers:
+        f:resources:
+          f:limits:
+            f:cpu:
+          f:requests:
+            f:cpu:
+        f:systemLoggerResources:
+      f:status:
+        .:
+        f:cassandraOperatorProgress:
+        f:conditions:
+        f:lastRollingRestart:
+        f:lastServerNodeStarted:
+        f:nodeReplacements:
+        f:nodeStatuses:
+          .:
+          f:k8ssandra-dc1-default-sts-0:
+            .:
+            f:hostID:
+        f:observedGeneration:
+        f:quietPeriod:
+        f:superUserUpserted:
+        f:usersUpserted:
+    Manager:         operator
+    Operation:       Update
+    Time:            2021-09-29T11:52:34Z
+  Resource Version:  268915
+  Self Link:         /apis/cassandra.datastax.com/v1beta1/namespaces/default/cassandradatacenters/dc1
+  UID:               f6ed7db2-af10-4f1c-9233-93ad9253ee13
+Spec:
+  Additional Service Config:
+    Additional Seed Service:
+    Allpods Service:
+    Dc Service:
+    Node Port Service:
+    Seed Service:
+  Allow Multiple Nodes Per Worker:  true
+  Cluster Name:                     k8ssandra
+  Config:
+    Cassandra - Yaml:
+      allocate_tokens_for_local_replication_factor:  3
+      Authenticator:                                 PasswordAuthenticator
+      Authorizer:                                    CassandraAuthorizer
+      credentials_update_interval_in_ms:             3600000
+      credentials_validity_in_ms:                    3600000
+      num_tokens:                                    16
+      permissions_update_interval_in_ms:             3600000
+      permissions_validity_in_ms:                    3600000
+      role_manager:                                  CassandraRoleManager
+      roles_update_interval_in_ms:                   3600000
+      roles_validity_in_ms:                          3600000
+    Jvm - Server - Options:
+      Additional - Jvm - Opts:
+        -Dcassandra.system_distributed_replication_dc_names=dc1
+        -Dcassandra.system_distributed_replication_per_dc=1
+      heap_size_young_generation:  1G
+      initial_heap_size:           1G
+      max_heap_size:               1G
+  Config Builder Image:            docker.io/datastax/cass-config-builder:1.0.4
+  Config Builder Resources:
+  Docker Image Runs As Cassandra:  true
+  Management API Auth:
+    Insecure:
+  Pod Template Spec:
+    Metadata:
+      Creation Timestamp:  <nil>
+    Spec:
+      Containers:
+        Env:
+          Name:   LOCAL_JMX
+          Value:  no
+        Name:     cassandra
+        Resources:
+      Init Containers:
+        Args:
+          -c
+          cp -r /etc/cassandra/* /cassandra-base-config/
+        Command:
+          /bin/sh
+        Image:              k8ssandra/cass-management-api:4.0.0-v0.1.28
+        Image Pull Policy:  IfNotPresent
+        Name:               base-config-init
+        Resources:
+        Volume Mounts:
+          Mount Path:  /cassandra-base-config/
+          Name:        cassandra-config
+        Name:          server-config-init
+        Resources:
+        Args:
+          /bin/sh
+          -c
+          echo "$REAPER_JMX_USERNAME $REAPER_JMX_PASSWORD" > /config/jmxremote.password && echo "$SUPERUSER_JMX_USERNAME $SUPERUSER_JMX_PASSWORD" >> /config/jmxremote.password
+        Env:
+          Name:  REAPER_JMX_USERNAME
+          Value From:
+            Secret Key Ref:
+              Key:   username
+              Name:  k8ssandra-reaper-jmx
+          Name:      REAPER_JMX_PASSWORD
+          Value From:
+            Secret Key Ref:
+              Key:   password
+              Name:  k8ssandra-reaper-jmx
+          Name:      SUPERUSER_JMX_USERNAME
+          Value From:
+            Secret Key Ref:
+              Key:   username
+              Name:  k8ssandra-superuser
+          Name:      SUPERUSER_JMX_PASSWORD
+          Value From:
+            Secret Key Ref:
+              Key:          password
+              Name:         k8ssandra-superuser
+        Image:              docker.io/busybox:1.33.1
+        Image Pull Policy:  IfNotPresent
+        Name:               jmx-credentials
+        Resources:
+        Volume Mounts:
+          Mount Path:  /config
+          Name:        server-config
+      Volumes:
+        Empty Dir:
+        Name:  cassandra-config
+  Racks:
+    Name:  default
+  Resources:
+    Limits:
+      Cpu:     1
+      Memory:  2Gi
+    Requests:
+      Cpu:         1
+      Memory:      2Gi
+  Server Image:    k8ssandra/cass-management-api:4.0.0-v0.1.28
+  Server Type:     cassandra
+  Server Version:  4.0.0
+  Size:            1
+  Storage Config:
+    Cassandra Data Volume Claim Spec:
+      Access Modes:
+        ReadWriteOnce
+      Resources:
+        Requests:
+          Storage:         5Gi
+      Storage Class Name:  standard
+  System Logger Image:     docker.io/k8ssandra/system-logger:9c4c3692
+  System Logger Resources:
+  Users:
+    Secret Name:  k8ssandra-reaper
+    Superuser:    true
+    Secret Name:  k8ssandra-stargate
+    Superuser:    true
+Status:
+  Cassandra Operator Progress:  Ready
+  Conditions:
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    ScalingUp
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    Updating
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    Stopped
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    ReplacingNodes
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    RollingRestart
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    Resuming
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  False
+    Type:                    ScalingDown
+    Last Transition Time:    2021-09-29T11:52:14Z
+    Message:                 
+    Reason:                  
+    Status:                  True
+    Type:                    Valid
+    Last Transition Time:    2021-09-29T11:52:33Z
+    Message:                 
+    Reason:                  
+    Status:                  True
+    Type:                    Initialized
+    Last Transition Time:    2021-09-29T11:52:33Z
+    Message:                 
+    Reason:                  
+    Status:                  True
+    Type:                    Ready
+  Last Server Node Started:  2021-09-29T11:50:50Z
+  Node Statuses:
+    k8ssandra-dc1-default-sts-0:
+      Host ID:          0298145e-7177-4de1-af8c-f917fad3fea3
+  Observed Generation:  2
+  Quiet Period:         2021-09-29T11:52:39Z
+  Super User Upserted:  2021-09-29T11:52:34Z
+  Users Upserted:       2021-09-29T11:52:34Z
+Events:
+  Type    Reason             Age                   From           Message
+  ----    ------             ----                  ----           -------
+  Normal  CreatedResource    6m18s                 cass-operator  Created service k8ssandra-dc1-service
+  Normal  CreatedResource    6m18s                 cass-operator  Created service k8ssandra-seed-service
+  Normal  CreatedResource    6m18s                 cass-operator  Created service k8ssandra-dc1-all-pods-service
+  Normal  CreatedResource    6m18s                 cass-operator  Created statefulset k8ssandra-dc1-default-sts
+  Normal  ScalingUpRack      6m18s                 cass-operator  Scaling up rack default
+  Normal  LabeledPodAsSeed   4m50s                 cass-operator  Labeled pod a seed node k8ssandra-dc1-default-sts-0
+  Normal  StartingCassandra  4m45s                 cass-operator  Starting Cassandra for pod k8ssandra-dc1-default-sts-0
+  Normal  StartedCassandra   3m22s                 cass-operator  Started Cassandra for pod k8ssandra-dc1-default-sts-0
+  Normal  CreatedResource    3m22s                 cass-operator  Created PodDisruptionBudget dc1-pdb
+  Normal  UpdatingRack       3m22s                 cass-operator  Updating rack default
+  Normal  CreatedUsers       3m1s (x3 over 3m21s)  cass-operator  Created users
+  Normal  CreatedSuperuser   3m1s (x3 over 3m21s)  cass-operator  Created superuser 
+```
+</details>
+
+Verify that it's up and running with the following command
+
+```
+kubectl describe CassandraDataCenter dc1 | grep "Cassandra Operator Progress:" 
+```
+
+which should output a "Ready".
+
+<details> 
+  <summary>Click to show output 📃</summary>
+
+```
+  Cassandra Operator Progress:  Ready 
+```
+</details>
 
 ## Next Step
 

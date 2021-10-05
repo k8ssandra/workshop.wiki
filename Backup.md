@@ -2,9 +2,21 @@
 
 K8ssandra includes Medusa for Apache Cassandra™ to handle backup and restore for your Cassandra nodes. Recently Medusa was upgraded to introduce support for all S3 compatible backends, including MinIO, the popular k8s-native object storage suite. Let’s see how to set up K8ssandra and MinIO to backup Cassandra in just a few steps.
 
-## Deploy MinIO
+## ✅ Step 0: Adjust StorageClasses for Civo Installs
 
-Similar to K8ssandra, MinIO can be simply deployed through Helm.
+For **Civo installs only**, change the defaults with the following command.
+
+```
+kubectl patch storageclass civo-volume -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
+kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+```
+
+Now running the following command you should be able to verify that the `default` class is set 
+
+
+## ✅ Step 1: Deploy MinIO
+
+Similar to the multi-cloud capabilities of K8ssandra, MinIO can be deployed through Helm.
 
 ```
 helm repo add minio https://helm.min.io/
@@ -22,11 +34,16 @@ You can create a k8ssandra-medusa bucket and use `minio_key` / `minio_secret` as
 helm install --set accessKey=minio_key,secretKey=minio_secret,defaultBucket.enabled=true,defaultBucket.name=k8ssandra-medusa minio minio/minio -n minio --create-namespace
 ```
 
-After the `helm install` command has completed, you should see something similar to this in the `minio` namespace:
+After the `helm install` command has completed, running the following command,
+
 
 ```
-$ kubectl get all -n minio
+kubectl get all -n minio
+```
 
+You should see an output something similar to below in the `minio` namespace:
+
+```
 NAME                        READY   STATUS    RESTARTS   AGE
 pod/minio-5fd4dd687-gzr8j   1/1     Running   0          109s
 
@@ -40,7 +57,7 @@ NAME                              DESIRED   CURRENT   READY   AGE
 replicaset.apps/minio-5fd4dd687   1         1         1       109s
 ```
 
-## Deploy Medusa
+## ✅ Step 2: Deploy Medusa
 
 Now that MinIO is up and running, you can install Medusa and create a secret to access the bucket. Create a `medusa_secret.yaml` file with the following content:
 
@@ -58,19 +75,29 @@ stringData:
    aws_secret_access_key = minio_secret
 ```
 
-Now apply the file: `kubectl apply -f medusa_secret.yaml`
+Now apply the file: 
+
+```
+kubectl apply -f medusa_secret.yaml
+```
 
 You should now see the medusa-bucket-key secret:
 
 ```
-$ kubectl get secrets
+kubectl get secrets
+```
 
+and the output should be something like below.
+
+```
 NAME                  TYPE                                  DATA   AGE
 default-token-twk5w   kubernetes.io/service-account-token   3      4m49s
 medusa-bucket-key     Opaque                                1      45s
 ```
 
-You can then deploy Medusa. Add this part to the `k8ssandra.yaml` file and upgrade the deployment:
+You can then deploy Medusa. Add this part to the
+
+**Local and Civo installs**: `k8ssandra-local-civo.yaml` and **Datastax provided VMs**: `k8ssandra.yaml` file and upgrade the deployment:
 
 ```
 medusa:
@@ -84,24 +111,34 @@ medusa:
   storageSecret: medusa-bucket-key
 ```
 
+**For local and Civo installs**:
+
+```
+helm upgrade k8ssandra k8ssandra/k8ssandra -f k8ssandra-local-civo.yaml
+```
+**For Datastax provided VMs**:
+
 ```
 helm upgrade k8ssandra k8ssandra/k8ssandra -f k8ssandra.yaml
 ```
+## ✅ Step 3: Create some data and back it up
 
-## Create some data and back it up
-
-Extract the username and password to access Cassandra into variables:
+Extract the username and password to access Cassandra into environment variables:
 
 ```
 username=$(kubectl get secret k8ssandra-superuser -o jsonpath="{.data.username}" | base64 --decode)
 password=$(kubectl get secret k8ssandra-superuser -o jsonpath="{.data.password}" | base64 --decode)
+echo $username
+echo $password
 ```
 
 Connect through CQLSH on one of the nodes:
 
-`kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password`
+```
+kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password
+```
 
-Copy/paste the following statements into the CQLSH prompt and press enter:
+Create some data using the following statements by enetering the commands into the CQLSH prompt and press enter:
 
 ```
 CREATE KEYSPACE medusa_test  WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
@@ -117,6 +154,10 @@ Check that the rows were properly inserted:
 
 ```
 SELECT * FROM medusa_test.users;
+```
+Which should output the data that was just input.
+
+```
  email             | name          | state
 -------------------+---------------+-------
  alice@example.com |   Alice Smith |    TX
@@ -125,6 +166,13 @@ SELECT * FROM medusa_test.users;
  carol@example.com | Carol Jackson |    CA
 (4 rows)
 ```
+
+Exit the CQL shell with the following command
+
+```
+exit
+```
+
 Now backup this data. To that end, use the following command:
 
 ```
@@ -139,20 +187,33 @@ kubectl get cassandrabackup backup1 -o jsonpath={.status.finishTime}
 
 As long as this doesn’t output a date and time, then the backup is still running. With the amount of data present and the fact that you’re using a locally accessible backend, this should complete quickly.
 
-## Deleting the data and restoring the backup
+## ✅ Step 4: Deleting the data and restoring the backup
 
-TRUNCATE the table and verify it is empty:
+Let's enter the CQL shell again with the following command.
 
 ```
-$ kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password
+kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password
+```
+TRUNCATE the table and verify it is empty with the following commands.
 
+```
 TRUNCATE medusa_test.users;
 SELECT * FROM medusa_test.users;
+```
+
+Which should yield the following output
+
+```
  email | name | state
 -------+------+-------
 (0 rows)
 ```
 
+Exit the CQL shecll with the following command
+
+```
+exit
+```
 Now restore the backup taken previously:
 
 ```
@@ -175,8 +236,16 @@ Check that you can read the data from the previously truncated table:
 
 ```
 kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- cqlsh -u $username -p $password
-SELECT * FROM medusa_test.users
+
 ```
+
+and invoke the CQL command
+
+```
+SELECT * FROM medusa_test.users;
+```
+
+Should output the data before the backup as below.
 
 ```
  email             | name          | state
@@ -190,6 +259,6 @@ SELECT * FROM medusa_test.users
 
 You’ve successfully restored your lost data in just a few commands!
 
-## Next Step
+## Next Step(s)
 
 Proceed to the [Step VIII](https://github.com/k8ssandra/workshop/wiki/Running-Repairs)

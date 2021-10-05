@@ -4,13 +4,17 @@ Repairs are a critical anti-entropy operation in Cassandra. In the past, there h
 
 **✅ Step 1: Check the cluster’s health**
 
+**✅ Step 1a: Local and Civo Installs**
+
+If you are running this locally then navigate to `localhost:9393/webui/`
+
+**✅ Step 1b: Datastax provided VMs**
+
 Navigate to your cloud instance link list and click on reaper or use the `http://repair.<YOURADDRESS>:8080/webui/` link
 
-![images](https://github.com/k8ssandra/workshop/blob/main/Images/home-repear.png)
+![images](https://github.com/k8ssandra/workshop/blob/main/Images/home-repear.png?raw=true)
 
-If you are running this locally then navigate to `repair.localhost:8080/webui/`
-
-Notice the way that the nodes are displayed inside the datacenter for the cluster.
+which should bring up the tool as shown below.
 
 ![OK](https://github.com/k8ssandra/workshop/blob/main/Images/reaper1.png?raw=true)
 
@@ -28,6 +32,15 @@ Click _Schedule_
 
 Click _add schedule_ and fill out the details when you are done click the final _add schedule_ to apply the new repair job.  A Cassandra best practice is to have one repair complete per week to prevent zombie data from coming back after deletion. 
 
+```
+Keyspace: spring_petclinic
+Owner: Any_name
+Interval in Days: 7
+```
+
+A Cassandra best practice is to have one repair complete per week to prevent zombie data from coming back after deletion.
+
+
 ![OK](https://github.com/k8ssandra/workshop/blob/main/Images/reaper4.png?raw=true)
 
 Notice the new repair added to the list.
@@ -42,6 +55,47 @@ Notice the repair job kicking off.
 
 For more reading on Reaper, visit [this link](https://medium.com/rahasak/orchestrate-repairs-with-cassandra-reaper-26094bdb59f6)
 
+**✅ Step 4:Cleanup**
+
+Run the following command
+
+```
+jobs
+```
+
+<details> 
+  <summary>Click to show output 📃</summary>
+
+```bash
+[1]    running    kubectl port-forward  9000:9000
+[2]    running    kubectl port-forward svc/k8ssandra-dc1-stargate-service 8080 8081 8082 9042
+[3]    running    kubectl port-forward svc/k8ssandra-grafana 9191:80
+[4]  - running    kubectl port-forward svc/prometheus-operated 9292:9090
+[5]  + running    kubectl port-forward svc/k8ssandra-reaper-reaper-service 9393:8080     
+```
+</details>
+
+and based on the output, kill the background processes which are not needed.
+
+```
+kill %1 %2 %3 %4 %5
+```
+
+Get rid of the clusters. For example the Civo cluster can be removed with the following command.
+
+```
+civo kubernetes delete k8ssandra
+```
+
+<details> 
+  <summary>Click to show output 📃</summary>
+
+```bash
+Warning: Are you sure you want to delete the k8ssandra Kubernetes cluster (y/N) ? y
+The Kubernetes cluster (k8ssandra) has been deleted     
+```
+</details>
+
 ## YOU ARE DONE!
 
-Amazing work! Now go to the github repo and [submit your assignment](https://github.com/k8ssandra/workshop/issues/new?assignees=HadesArchitect&labels=homework&template=homework-assignment.md&title=%5BHW%5D+%3CNAME%3E)! You did a good job so let us proof it with your "K8ssandra Workshop" achievement unlocked!
+Amazing work! Now go to the github repo and [submit your assignment](https://github.com/k8ssandra/workshop/issues/new?assignees=HadesArchitect&labels=homework&template=homework-assignment.md&title=%5BHW%5D+%3CNAME%3E)! You did a good job so let us prove it with your "K8ssandra Workshop" achievement unlocked!

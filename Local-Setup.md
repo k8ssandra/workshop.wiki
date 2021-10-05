@@ -1,37 +1,61 @@
+# 0a - General and Local Kubernetes Cluster setup
+
 We will need some tools, you may have some of them installed already. Please install any missing tools.
 
 (You may also find the [K8ssandra Getting Started guide](https://k8ssandra.io/get-started/) useful.)
 
-## Docker
+✅ Step 1: Docker
 
-We definitely need Docker. Please [install](https://docs.docker.com/get-docker/) if missing. 
+We need Docker. Please [install](https://docs.docker.com/get-docker/) if missing. 
 
-## Kind
+✅ Step 2: Kubernetes cluster
 
-We need a kubernetes cluster. If you have one, you are good to go. If you don't have, please [install kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) so we can have a test environment for you to play with. You can use another tool like `minikube` but the workshop setup is tested and supported for `kind` only.
+**STOP**: Resource requirements for local clusters are [laid out here](https://docs.k8ssandra.io/install/local/#resource-recommendations-for-local-kubernetes-installations).
 
-## Kubectl
+If you have an existing Kubernetes cluster with the resource requirements, you are good to go. If you don't have one, you can [install Civo](https://github.com//k8ssandra/workshop/wiki/Civo-Setup).
+
+There are primarily two options -- Kind or Minikube as outlined below.
+
+✅ Step 2a: Kubernetes cluster - Kind
+
+Please [install kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) so we can have a test environment for you to play with.
+
+### OR
+
+✅ Step 2b: Kubernetes cluster - Minikube
+
+An alternate local cluster is [Minikube](https://minikube.sigs.k8s.io/). Go ahead and [install Minkube](https://minikube.sigs.k8s.io/docs/start/).
+
+✅ Step 3: Kubectl
 
 Kubectl is a command-line tool to manage kubernetes. If you have it installed, skip this step, otherwise please proceed with the [official documentation](https://kubernetes.io/docs/tasks/tools/install-kubectl/).
 
-## Helm
+✅ Step 4: Kubectx [OPTIONAL]
+
+`kubectx` is a handy tool to be able to switch contexts as needed and to verify the context. Please go ahead and [install kubectx](https://github.com/ahmetb/kubectx).
+
+✅ Step 5: Helm
 
 Helm is a "package manager" for kubernetes, used by many kubernetes-based systems. To install it, please follow the [official documentation](https://helm.sh/docs/intro/install/)
 
-## Clone the Workshop Repository
+✅ Step 6:
 
-```
-git clone https://github.com/k8ssandra/workshop k8ssandra-workshop
-```
+If using a local cluster
 
-## Start Your Kind Cluster
+✅ Step 6a: Start Your Kind Cluster
 ```
-cd k8ssandra-workshop
 kind create cluster --config ./kind.yaml --image kindest/node:v1.18.2
 kubectl cluster-info --context kind-kind
 ```
 
-## Validate the available Kubernetes StorageClasses
+## OR
+
+✅ Step 6b :Start Your Minikube Cluster
+
+```
+minikube start --cpus=4 --memory='8128m'
+```
+✅ Step 7: Validate the available Kubernetes StorageClasses
 
 Your K8s instance must support a storage class with a `VOLUMEBINDINGMODE` of `WaitForFirstConsumer`.
 
@@ -44,12 +68,9 @@ kubectl get storageclasses
 Output:
 
 ```
-NAME standard (default)
-PROVISIONER k8s.io/minikube-hostpath                         
-RECLAIMPOLICY Delete
-VOLUMEBINDINGMODE Immediate
-ALLOWVOLUMEEXPANSION false
-AGE 2m25s
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+civo-volume            csi.civo.com            Delete          WaitForFirstConsumer   false                  2d21h
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  2d21h
 ```
 
 If you don’t have a storage class with a `VOLUMEBINDINGMODE` of `WaitForFirstConsumer` as in the Minikube example above, you can install the Rancher Local Path Provisioner:
@@ -74,14 +95,14 @@ Rechecking the available storage classes, you should see that a new local-path s
 
 ```
 kubectl get storageclasses
-Output:
+```
 
-NAME local-path standard (default)
-PROVISIONER rancher.io/local-path k8s.io/minikube-hostpath
-RECLAIMPOLICY Delete Delete
-VOLUMEBINDINGMOD WaitForFirstConsumer Immediate
-ALLOWVOLUMEEXPANSION false false
-AGE 3s 39s
+Should have the correct output.
+
+```
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+civo-volume            csi.civo.com            Delete          WaitForFirstConsumer   false                  2d21h
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  2d21h
 ```
 
 ## Next Step

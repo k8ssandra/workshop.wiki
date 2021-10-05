@@ -1,3 +1,4 @@
+# 0c - Cloud Instance Setup
 You receive a dedicated training instance in a cloud sponsored by [DataStax](https://datastax.com). Every training instance has a unique address like `wksXXXXXXXX.k8s-workshop.datastaxtraining.com` (ID and workshop name may vary). You can connect to the instance using SSH connection OR using the shell in a browser we have installed for you. In the first case, you will need a CLI terminal like iTerm or Putty, in the second one you need only a browser.
 
 In both cases, you will need a username and password:
@@ -9,7 +10,7 @@ password: DISPATCHED IN EMAIL
 
 ## SSH Connection
 
-`ssh ec2-user@<YOURADDRESS>`
+`ssh ec2-user@<YOURADDRESS> -l ec2-user`
 
 ## Web-Based Connection
 
