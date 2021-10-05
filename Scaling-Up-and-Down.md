@@ -78,4 +78,4 @@ helm get manifest k8ssandra | grep size:
 
 ## Next Step
 
-Proceed to the [Step V](https://github.com/k8ssandra/workshop/wiki/Backup)
+Proceed to the [Step VII](https://github.com/k8ssandra/workshop/wiki/Backup)
