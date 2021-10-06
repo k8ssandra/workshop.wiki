@@ -2,9 +2,11 @@
 
 K8ssandra includes Medusa for Apache Cassandra™ to handle backup and restore for your Cassandra nodes. Recently Medusa was upgraded to introduce support for all S3 compatible backends, including MinIO, the popular k8s-native object storage suite. Let’s see how to set up K8ssandra and MinIO to backup Cassandra in just a few steps.
 
-## ✅ Step 0: Adjust StorageClasses for Civo Installs
+## Adjust StorageClasses for Civo Installs
 
-For **Civo installs only**, change the defaults with the following command.
+## ✅ Step 0 (for civo installs only)
+
+For **Civo installs only**, change the default StorageClass with the following command.
 
 ```
 kubectl patch storageclass civo-volume -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
@@ -96,7 +98,6 @@ medusa-bucket-key     Opaque                                1      45s
 ```
 
 You can then deploy Medusa. Add this part to the
-
 **Local and Civo installs**: `k8ssandra-local-civo.yaml` and **Datastax provided VMs**: `k8ssandra.yaml` file and upgrade the deployment:
 
 ```
@@ -116,6 +117,8 @@ medusa:
 ```
 helm upgrade k8ssandra k8ssandra/k8ssandra -f k8ssandra-local-civo.yaml
 ```
+### **OR**
+
 **For Datastax provided VMs**:
 
 ```

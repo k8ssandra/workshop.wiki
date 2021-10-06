@@ -11,7 +11,7 @@ To access Stargate in k8ssandra, generate a Stargate access token replacing <k8s
 curl -L -X POST 'http://localhost:8081/v1/auth' -H 'Content-Type: application/json' --data-raw '{"username": "k8ssandra-superuser", "password": "<k8ssandra-password>"}'
 ```
 
-OR
+### **OR**
 
 ```
 curl -L -X POST 'http://<YOURADDRESS>:8081/v1/auth' -H 'Content-Type: application/json' --data-raw '{"username": "k8ssandra-superuser", "password": "<k8ssandra-password>"}'
@@ -34,7 +34,7 @@ curl --location --request POST 'http://localhost:8082/v2/schemas/namespaces' \
     "name": "myworld"
 }'
 ```
-OR
+### **OR**
 
 ```
 curl --location --request POST 'http://<YOURADDRESS>:8082/v2/schemas/namespaces' \
@@ -57,7 +57,7 @@ curl -L -X GET 'localhost:8082/v2/schemas/namespaces' \
 -H "X-Cassandra-Token: <access-token>" \
 -H 'Content-Type: application/json'
 ```
-OR
+### **OR**
 
 ```
 curl -L -X GET '<YOURADDRESS>:8082/v2/schemas/namespaces' \
@@ -84,7 +84,7 @@ curl --location \
 }'
 ```
 
-OR
+### **OR**
 
 ```
 curl --location \
@@ -111,7 +111,7 @@ curl -L -X PUT 'localhost:8082/v2/namespaces/myworld/collections/fitness/Janet' 
   "favorite color": "grey"
 }'
 ```
-OR
+### **OR**
 
 ```
 curl -L -X PUT '<YOURADDRESS>:8082/v2/namespaces/myworld/collections/fitness/Janet' \
@@ -136,7 +136,7 @@ curl --location \
 --header 'Content-Type: application/json'
 ```
 
-OR
+### **OR**
 
 ```
 curl --location \

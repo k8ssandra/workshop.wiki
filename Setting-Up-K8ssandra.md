@@ -81,8 +81,10 @@ ec2-user@ip-172-31-5-5:
 
 **✅ Step 5a: For Local/Civo installs:**
 
+We install a slightly older version of `traefik`. This is a workaround since  the latest version won't enable k8ssandra ingress properly.
+
 ```bash
-helm install traefik traefik/traefik -f traefik-local-civo.yaml
+helm install traefik traefik/traefik -f traefik-local-civo.yaml --version 9.20.1
 ```
 
 For **local and Civo installs**, set up port forwarding as below.
@@ -91,10 +93,19 @@ For **local and Civo installs**, set up port forwarding as below.
 kubectl port-forward $(kubectl get pods --selector "app.kubernetes.io/name=traefik" --output=name) 9000:9000 &
 ```
 
+
+### **OR**
+
+**✅ Step 5b: For Datastax provided VMs**:
+
+```bash
+helm install traefik traefik/traefik -f traefik.yaml --version 9.20.1
+```
+
 <details> 
   <summary>Click to show output 📃</summary>
 
-```bash
+```
 ec2-user@ip-172-31-5-5:~/kubernetes-workshop> helm install traefik traefik/traefik -f traefik.yaml
 NAME: traefik                                                                                                                                                    
 LAST DEPLOYED: Tue Nov 17 15:00:53 2020                                                                                                                          
@@ -104,14 +115,7 @@ REVISION: 1
 TEST SUITE: None    
 ```
 </details>
-<br>
 
-
-**✅ Step 5b: For Datastax provided VMs**:
-
-```bash
-helm install traefik traefik/traefik -f traefik.yaml
-```
 **✅ Step 6: Check Installation**
 
 Check installation with the following command.
@@ -136,13 +140,44 @@ Let's install k8ssandra by running a helm install of K8ssandra.
 # Use this for Local/Civo installs
 helm install -f k8ssandra-local-civo.yaml k8ssandra k8ssandra/k8ssandra
 ```
+
+### **OR**
+
 **✅ Step 7b: Datastax provided VMs**:
 
-**Edit the file accordingly!** (Replace `<YOURADDRESS>` with the URL you are using). Notice there are three places <YOURADDRESS> to be adjusted with your environment. After that, install k8ssandra:
+**Edit the file accordingly!** (Replace `<YOURADDRESS>` with the URL you are using). Notice there are three places <YOURADDRESS> to be adjusted with your environment as you will see below,
 
+```bash
+grep YOURADDRESS k8ssandra.yaml
+```
+
+The output will be something like below.
+
+```
+    host: repair.<YOURADDRESS>
+      externalUrl: http://<YOURADDRESS>:8080/prometheus
+        root_url: http://<YOURADDRESS>:8080/grafana
+```
+
+Verify that it's properly replaced. When properly replaced the output of the following command
+
+```bash
+grep datastaxtraining k8ssandra.yaml
+```
+
+should be something like below.
+
+```
+    host: repair.wksd680065.testrags.datastaxtraining.com
+      externalUrl: http://wksd680065.testrags.datastaxtraining.com:8080/prometheus
+        root_url: http://wksd680065.testrags.datastaxtraining.com:8080/grafana
+
+```
 
 ```bash
 # Use this for Datastax provided VM installs
+# MAKE SURE YOU'VE REPLACED YOURADDRESS
+#
 helm install -f k8ssandra.yaml k8ssandra k8ssandra/k8ssandra
 ```
 

@@ -6,7 +6,9 @@ Repairs are a critical anti-entropy operation in Cassandra. In the past, there h
 
 **✅ Step 1a: Local and Civo Installs**
 
-If you are running this locally then navigate to `localhost:9393/webui/`
+If you are running this locally or in civo then navigate to `localhost:9393/webui/`
+
+### **OR**
 
 **✅ Step 1b: Datastax provided VMs**
 

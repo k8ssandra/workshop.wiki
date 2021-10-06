@@ -26,13 +26,15 @@ This is the current number of cassandra nodes.  Next, we are going to scale up t
 
 While there are a few ways to make this change with Helm, we will edit a file as it's recommended way with k8s environment.
 
-**Edit the file** `k8ssandra-local-civo.yaml` or `k8ssandra.yaml` and set the cluster size to `2`. Apply the changes.
+**Edit the file** `k8ssandra-local-civo.yaml` (**for Local/civo installs**) or `k8ssandra.yaml` (**for Datastax provided VMs**)  and set the cluster size to `2`. Apply the changes.
 
 **✅ Step 2a: For Local/Civo Installs**
 
 ```
 helm upgrade k8ssandra k8ssandra/k8ssandra -f k8ssandra-local-civo.yaml
 ```
+
+# **OR**
 
 **✅ Step 2b: For Datastax provided VMs**
 
@@ -63,6 +65,8 @@ Historically, one of the most difficult operations with Cassandra has been scali
 ```
 helm upgrade k8ssandra k8ssandra/k8ssandra -f k8ssandra-local-civo.yaml
 ```
+
+### **OR**
 
 **✅ Step 3b: For Datastax provided VMs**
 
