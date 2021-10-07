@@ -168,9 +168,9 @@ grep datastaxtraining k8ssandra.yaml
 should be something like below.
 
 ```
-    host: repair.wksd680065.testrags.datastaxtraining.com
-      externalUrl: http://wksd680065.testrags.datastaxtraining.com:8080/prometheus
-        root_url: http://wksd680065.testrags.datastaxtraining.com:8080/grafana
+    host: repair.xxxx999999.name.datastaxtraining.com
+      externalUrl: http://xxxx999999.name.datastaxtraining.com:8080/prometheus
+        root_url: http://xxxx999999.name.datastaxtraining.com:8080/grafana
 
 ```
 
