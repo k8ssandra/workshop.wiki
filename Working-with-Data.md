@@ -54,7 +54,7 @@ traefik-7877ff76c9-rcm9n                                          1/1     Runnin
 
 **✅ Step 2a(local): For Local Installs**
 
-* **Local install**: If you are using your own infrastructure navigate to `localhost:8081` to see the UI
+* **Local install**: If you are using your own infrastructure navigate to `http://localhost:8081` to see the UI
 
 For **minikube only**, you may need the following additional command to enable ingress.
 
@@ -66,11 +66,12 @@ sudo minikube tunnel
 
 **✅ Step 2a(civo): For Civo Installs**
 
-* **Civo install**: Use the output of the following command and navigate to `<IP-FROM-COMMAND-BELOW>:80`  to see the UI
+* **Civo install**: Use the output of the following command and navigate to `http://<IP-FROM-COMMAND-BELOW>:80`  to see the UI
 
 ```
 civo kubernetes show k8ssandra | grep DNS | awk '{print $5}'
 ```
+**NOTE**: Some browsers enforce stringent security requirements and won't allow http links to go through. To work around it, **use incognito/private mode**.
 ### **OR**
 
 **✅ Step 2b: Datastax provided VMs**
