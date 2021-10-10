@@ -229,7 +229,7 @@ From this command, we will be able to see the pods as they come online.  Notice 
 
 You can verify the installation with the following command
 
-```
+```bash
 kubectl get cassandradatacenters
 ```
 <details> 
@@ -243,7 +243,7 @@ dc1    5m41s
 
 and get more details using the command below.
 
-```
+```bash
 kubectl describe CassandraDataCenter dc1
 ```
 <details> 
@@ -600,7 +600,7 @@ Events:
 
 Verify that it's up and running with the following command
 
-```
+```bash
 kubectl describe CassandraDataCenter dc1 | grep "Cassandra Operator Progress:" 
 ```
 
@@ -612,6 +612,33 @@ which should output a "Ready".
 ```
   Cassandra Operator Progress:  Ready 
 ```
+</details>
+
+You can get the username and password for the k8ssandra install with the following commands
+
+```bash
+kubectl get secret k8ssandra-superuser -o jsonpath="{.data.username}" | base64 --decode ; echo
+kubectl get secret k8ssandra-superuser -o jsonpath="{.data.password}" | base64 --decode ; echo
+```
+Once it's "Ready" you can also run some `nodetool` commands. It is a power tool used by many cassandra admins . You can use the command as shown below by plugging the password from the output of commandabove.
+
+```bash
+kubectl exec -it k8ssandra-dc1-default-sts-0 -c cassandra -- nodetool -u k8ssandra-superuser -pw <password> status
+```
+<details> 
+  <summary>Click to show output 📃</summary>
+  
+```
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns  Host ID                               Rack   
+UN  10.244.1.5  284.53 KiB  16      ?     5a927985-5fa2-4b5e-b20b-b8d64415dd5a  default
+
+Note: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless
+```
+
 </details>
 
 ## Next Step

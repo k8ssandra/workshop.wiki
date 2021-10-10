@@ -83,6 +83,12 @@ and based on the output, kill the background processes which are not needed.
 kill %1 %2 %3 %4 %5
 ```
 
+Remove the petclinic application with the following command.
+
+```
+kubectl delete -f petclinic.yaml`
+```
+
 Get rid of the clusters. For example the Civo cluster can be removed with the following command.
 
 ```

@@ -26,23 +26,32 @@ Please [install kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installati
 
 An alternate local cluster is [Minikube](https://minikube.sigs.k8s.io/). Go ahead and [install Minkube](https://minikube.sigs.k8s.io/docs/start/).
 
-✅ Step 3: Kubectl
+✅ Step 3: `kubectl` command
 
 Kubectl is a command-line tool to manage kubernetes. If you have it installed, skip this step, otherwise please proceed with the [official documentation](https://kubernetes.io/docs/tasks/tools/install-kubectl/).
 
-✅ Step 4: Kubectx [OPTIONAL]
+✅ Step 4: `kubectx` command 
 
 `kubectx` is a handy tool to be able to switch contexts as needed and to verify the context. Please go ahead and [install kubectx](https://github.com/ahmetb/kubectx).
 
-✅ Step 5: Helm
+✅ Step 5: `watch` command
+
+Install watch command on mac, if required using the following command
+
+```
+brew install watch
+```
+
+✅ Step 6: `helm` command
 
 Helm is a "package manager" for kubernetes, used by many kubernetes-based systems. To install it, please follow the [official documentation](https://helm.sh/docs/intro/install/)
 
-✅ Step 6:
+✅ Step 7: Setup Kubernetes Cluster
 
-If using a local cluster
+If planning on using a local cluster, you've 2 options - `kind` and `minikube`.
 
-✅ Step 6a: Start Your Kind Cluster
+✅ Step 7a: Start Your Kind Cluster
+
 ```
 kind create cluster --config ./kind.yaml --image kindest/node:v1.18.2
 kubectl cluster-info --context kind-kind
@@ -50,12 +59,12 @@ kubectl cluster-info --context kind-kind
 
 ## OR
 
-✅ Step 6b :Start Your Minikube Cluster
+✅ Step 7b: If planning to use Minikube, start Your Minikube Cluster
 
 ```
 minikube start --cpus=4 --memory='8128m'
 ```
-✅ Step 7: Validate the available Kubernetes StorageClasses
+✅ Step 8: Validate the available Kubernetes StorageClasses
 
 Your K8s instance must support a storage class with a `VOLUMEBINDINGMODE` of `WaitForFirstConsumer`.
 

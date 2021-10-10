@@ -1,9 +1,9 @@
 # 0b - Civo Setup
-If you're constrained on resources for a local install, Kubernetes provider [Civo](https://civo.com) is a great alternative since they provide free credits. The following steps are required to setup the Civo. Kubernetes cluster.
+If you're constrained on resources for a local install, Kubernetes provider [Civo](https://https://www.civo.com/) is a great alternative since they provide free credits. The following steps are required to obtain the login credentials and setup the Civo Provided Kubernetes cluster.
 
 ✅ Step 1:
 
-* Create an account on [Civo](https://civo.com) and obtain a login
+* Create an account using [the Civo provided custom link for free credits withiut a credit card](https://www.civo.com/dokdays) and obtain the login credentials and login with the same.
 
 ✅ Step 2:
 
@@ -45,10 +45,10 @@ Set the default API Key to be rags
 
 ✅ Step 6:
 
-* Create a cluster called k8ssandra, **without Traefik** where we will install Trafeik and `k8ssandra` later. Use the following command.
+* Create a cluster called k8ssandra, **without Traefik** where we will install Trafeik and `k8ssandra` later. We also open up all ports (not recommended but OK for workshop) with the following command.
 
 ```
-civo kubernetes create k8ssandra --size=g3.k3s.large --nodes=3 --wait -r Traefik
+civo kubernetes create k8ssandra --size=g3.k3s.large --nodes=3 --wait -r Traefik --create-firewall all
 ```
 
 <details> 
@@ -64,27 +64,38 @@ The cluster k8ssandra (XX1c2fd7-7ee4-YY84-8fde-703a4853d5ZZ) has been created in
 civo kubernetes config k8ssandra --save --merge
 ```
 
+</details>
+
 ✅ Step 8:
 
-* Verify your context with the following command and the output should highlight `k8ssandra` as the current context.
+Ensure that the current context is pointing to the recently created cluster with the following command.
 
 ```
-kubectx
+kubectl config use-context k8ssandra
+kubectl get node
+```
+Verify that you're using the right context with the following command
+
+```
+kubectl config get-contexts
 ```
 
 <details> 
   <summary>Click to show output 📃</summary>
 
-```bash
-docker-desktop
-k8ssandra
-minikube
+```
+CURRENT   NAME             CLUSTER          AUTHINFO         NAMESPACE
+          docker-desktop   docker-desktop   docker-desktop   
+*         k8ssandra        k8ssandra        k8ssandra        
+          kind-kind        kind-kind        kind-kind        
+          ksr              ksr              ksr              
+          minikube         minikube         minikube         default
 ```
 </details>
-
-* Get information on the cluster you just created with the following command.
-
+          
 ✅ Step 9:
+
+Get information on the cluster you just created with the following command.
 
 ```
 civo kubernetes show k8ssandra
@@ -121,4 +132,4 @@ kubernetes.civo.com/node-size=g3.k3s.medium
 
 ## Next Step
 
-Ready? Now that you have an accessible Kubernetes cluster with the appropriate resources, let's move on! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-Cassandra)
+Ready? Now that you have an accessible Kubernetes cluster with the appropriate resources, let's move on! Proceed to the [Step I](https://github.com/k8ssandra/workshop/wiki/Setting-Up-K8ssandra)
