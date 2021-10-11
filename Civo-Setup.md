@@ -3,7 +3,7 @@ If you're constrained on resources for a local install, Kubernetes provider [Civ
 
 ✅ Step 1:
 
-* Create an account using [the Civo provided custom link for free credits withiut a credit card](https://www.civo.com/dokdays) and obtain the login credentials and login with the same.
+* Create an account using [the Civo provided custom link for free credits without a credit card](https://www.civo.com/dokdays) and obtain the login credentials and login with the same.
 
 ✅ Step 2:
 
