@@ -13,12 +13,12 @@ kubectl get pods
 Terminate a Cassandra pod abruptly (for example, the one numbered `0` in the stateful set):
 
 ```
-kubectl delete pod k8ssandra-dc1-default-sts-0 --grace-period 5`
+kubectl delete pod k8ssandra-dc1-default-sts-0 --grace-period 5
 ```
 
 5 seconds is not enough for Cassandra to terminate gracefully so it will lead to an emergency stop.
 
-✅ Step 3: Self Healing. 
+✅ Step 3: Self Healing 
 
 Watch k8ssandra taking care of this emergency by matching the current state with the desired state.
 
